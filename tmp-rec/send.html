@@ -1,2 +1,0 @@
-<script>addEventListener("message", async e=>{ if(e.data!=="mr-rec") return; const b=await (await fetch("rec_ipad.mp4",{cache:"no-store"})).arrayBuffer(); e.source.postMessage({rec:b},"*",[b]); });
-parent.postMessage("mr-ready","*");</script>
