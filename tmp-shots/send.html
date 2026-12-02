@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><script>
+const names=["iPhone_6.3_01_res","iPhone_6.3_02_home","iPhone_6.3_03_repair","iPhone_6.3_04_tools","iPad_13_01_res","iPad_13_02_home","iPad_13_03_repair","iPad_13_04_tools"];
+addEventListener("message", async e=>{ if(e.data!=="mr-shots") return;
+  const out=[]; for(const n of names){ const b=await (await fetch(n+".jpg",{cache:"no-store"})).arrayBuffer(); out.push({name:n+".jpg",buf:b}); }
+  e.source.postMessage({mr:out},"*",out.map(o=>o.buf)); });
+parent.postMessage("mr-ready","*");
+</script>
